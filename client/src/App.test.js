@@ -6,35 +6,21 @@ describe('Unified Login Page and Authentication Flow', () => {
     localStorage.clear();
   });
 
-  test('renders unified login page on initial load with user and admin options', () => {
+  test('switches the interactive User and Admin login panels', () => {
     render(<App />);
-    const headingElement = screen.getByRole('heading', { name: /momento login/i });
-    expect(headingElement).toBeInTheDocument();
 
-    const userTab = screen.getByRole('tab', { name: /user login/i });
-    const adminTab = screen.getByRole('tab', { name: /admin login/i });
-    expect(userTab).toBeInTheDocument();
-    expect(adminTab).toBeInTheDocument();
-
-    // Default to User Login
+    expect(screen.getByRole('heading', { name: /momento login/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /user login/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /admin login/i })).toBeInTheDocument();
     expect(screen.getByText(/user access:/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /enter as user/i })).toBeInTheDocument();
-  });
 
-  test('switches between User Login and Admin Login tabs seamlessly', () => {
-    render(<App />);
-
-    const adminTab = screen.getByRole('tab', { name: /admin login/i });
-    fireEvent.click(adminTab);
+    fireEvent.click(screen.getByRole('tab', { name: /admin login/i }));
 
     expect(screen.getByText(/admin access:/i)).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /admin username/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /enter as administrator/i })).toBeInTheDocument();
-
-    const userTab = screen.getByRole('tab', { name: /user login/i });
-    fireEvent.click(userTab);
-
-    expect(screen.getByText(/user access:/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /enter as user/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /enter as user/i })).not.toBeInTheDocument();
   });
 
   test('user login opens gallery and dropdown contains My Collection and Logout', () => {
@@ -103,7 +89,7 @@ describe('Unified Login Page and Authentication Flow', () => {
     expect(downloadBtns[0]).toBeInTheDocument();
   });
 
-  test('admin dashboard provides search, category filter, live preview, and quick view link', () => {
+  test('admin dashboard provides search, category filter, photo URL input, and quick view link', () => {
     localStorage.setItem('ff-admin-auth', 'true');
     localStorage.setItem('ff-admin-email', 'admin@bwu.edu');
 
@@ -131,17 +117,16 @@ describe('Unified Login Page and Authentication Flow', () => {
     expect(viewLinks.length).toBeGreaterThan(0);
     expect(viewLinks[0]).toHaveAttribute('href', expect.stringContaining('/photo/'));
 
-    // 3. Live image preview in Add Photo modal
+    // 3. Add Photo modal provides a compact Image URL field
     const addPhotoBtn = screen.getByRole('button', { name: /\+ add new photo/i });
     fireEvent.click(addPhotoBtn);
 
     expect(screen.getByRole('heading', { name: /add new photo/i })).toBeInTheDocument();
-    expect(screen.getByText(/live preview:/i)).toBeInTheDocument();
+    expect(screen.queryByText(/live preview:/i)).not.toBeInTheDocument();
 
-    // Enter Image URL to trigger preview
     const urlInput = screen.getByPlaceholderText(/https:\/\/images\.unsplash\.com/i);
     fireEvent.change(urlInput, { target: { value: 'https://images.unsplash.com/test.jpg' } });
-    expect(screen.getByAltText(/live preview/i)).toBeInTheDocument();
+    expect(urlInput).toHaveValue('https://images.unsplash.com/test.jpg');
 
     // Close Add Photo modal
     const cancelBtn = screen.getByRole('button', { name: /cancel/i });

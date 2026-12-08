@@ -1880,6 +1880,101 @@
   color: #8c93a5;
 }
 
+.login-card-interactive {
+  max-width: 480px;
+}
+
+.active-login-panel {
+  animation: loginPanelIn 0.24s ease-out;
+}
+
+@keyframes loginPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.split-login-card {
+  width: 100%;
+  max-width: 920px;
+  background: rgba(15, 17, 24, 0.88);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.login-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.user-login-panel {
+  border-top: 3px solid #10b981;
+}
+
+.admin-login-panel {
+  border-top: 3px solid #ff5733;
+}
+
+.login-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.login-panel-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 18px;
+}
+
+.login-panel-heading h3 {
+  color: #ffffff;
+  font-size: 18px;
+  margin: 0 0 3px;
+}
+
+.login-panel-heading p {
+  color: #8c93a5;
+  font-size: 12.5px;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .split-login-card {
+    padding: 24px 18px;
+  }
+
+  .login-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Account Type Switcher Tabs */
 .login-type-switch {
   display: grid;
@@ -2405,6 +2500,117 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Admin View Modes & Responsive Cards */
+.hidden-view {
+  display: none !important;
+}
+
+.mobile-only-cards {
+  display: none;
+}
+
+.admin-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  padding: 18px;
+}
+
+.admin-cards-grid.hidden-view,
+.admin-cards-grid.mobile-only-cards {
+  display: none;
+}
+
+.admin-card-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-card-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.admin-card-top {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+
+.admin-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 17, 24, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-card-content {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.admin-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.admin-card-likes {
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.admin-card-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: #8c93a5;
+}
+
+.admin-card-meta-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #64748b;
+}
+
+.admin-card-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 /* Admin Table */
 .admin-table-section {
   background: rgba(15, 17, 24, 0.85);
@@ -2714,6 +2920,12 @@
   }
   .hero-card {
     padding: 28px 24px;
+  }
+  .desktop-only-table {
+    display: none;
+  }
+  .admin-cards-grid.mobile-only-cards {
+    display: grid;
   }
 }
 

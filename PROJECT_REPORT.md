@@ -1,7 +1,72 @@
+
+## **Frontend (`client/`)**
+
+### **1. `client/package.json`**
+
+```json
+{
+  "name": "momento",
+  "version": "0.1.0",
+  "private": true,
+  "proxy": "http://localhost:5000",
+  "dependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^13.5.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^6.30.6",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "dev": "react-scripts start",
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  }
+}
+```
+
+### **2. `client/public/index.html`**
+
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description"
+    content="Momento Atelier — Curated Fine Art & Contemporary Photography Exhibition Archive." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <title>Momento — Photo Gallery</title>
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+</body>
+
+</html>
+```
+
+### **3. `client/src/App.jsx`**
+
+```jsx
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import galleryData from "./data/galleryData";
+import { fetchPhotos, toggleLikeApi, updatePreferencesApi } from "./utils/api";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -61,6 +126,23 @@ function App() {
     localStorage.setItem("ff-photos-v2", JSON.stringify(photos));
   }, [photos]);
 
+  // Load photos from MongoDB API when backend is available
+  useEffect(() => {
+    let active = true;
+    fetchPhotos()
+      .then((apiPhotos) => {
+        if (active && Array.isArray(apiPhotos) && apiPhotos.length > 0) {
+          setPhotos(apiPhotos);
+        }
+      })
+      .catch(() => {
+        // Fallback to localStorage / galleryData when API is offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   // Pure Dark Theme — locked exclusively to Dark Mode
   useEffect(() => {
     localStorage.setItem("ff-theme", "dark");
@@ -78,7 +160,13 @@ function App() {
   }, [likedPhotos]);
 
   const toggleFavorite = (id) => {
-    setFavorites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
+    setFavorites((prev) => {
+      const next = prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id];
+      if (localStorage.getItem("ff-auth-token")) {
+        updatePreferencesApi({ favorites: next }).catch(() => {});
+      }
+      return next;
+    });
   };
 
   const toggleLike = (id) => {
@@ -90,6 +178,7 @@ function App() {
           p.id === id ? { ...p, likes: Math.max(0, (p.likes || 0) + (isLiked ? -1 : 1)) } : p
         )
       );
+      toggleLikeApi(id, !isLiked).catch(() => {});
       return next;
     });
   };
@@ -112,6 +201,7 @@ function App() {
     localStorage.removeItem("ff-admin-email");
     localStorage.removeItem("ff-user-auth");
     localStorage.removeItem("ff-user-email");
+    localStorage.removeItem("ff-auth-token");
   };
 
   return (
@@ -250,4 +340,67 @@ function App() {
 }
 
 export default App;
+```
 
+---
+
+## **Backend (`server/`)**
+
+### **1. `server/package.json`**
+
+```json
+{
+  "name": "momento-server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.0.2",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
+```
+
+### **2. `server/src/server.js`**
+
+```javascript
+require("dotenv").config();
+
+const app = require("./app");
+const connectDB = require("./config/db");
+const seedDatabase = require("./config/seed");
+
+const port = Number(process.env.PORT) || 5000;
+
+async function startServer() {
+  try {
+    const connected = await connectDB();
+    if (connected) {
+      await seedDatabase();
+    }
+
+    app.listen(port, () => {
+      console.log(`Momento API listening on http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error("Failed to start Momento API:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
+```

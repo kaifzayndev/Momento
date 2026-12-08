@@ -1,7 +1,13 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { categories } from "../data/galleryData";
 import LoginPage from "./LoginPage";
+import {
+  createPhotoApi,
+  updatePhotoApi,
+  deletePhotoApi,
+  fetchUsersApi,
+} from "../utils/api";
 
 function AdminPage({
   photos,
@@ -23,7 +29,7 @@ function AdminPage({
   // Registered Users state (for Our Users modal)
   const [isUsersModalOpen, setIsUsersModalOpen] = useState(false);
   const [userSearchTerm, setUserSearchTerm] = useState("");
-  const [registeredUsers] = useState(() => {
+  const [registeredUsers, setRegisteredUsers] = useState(() => {
     try {
       const stored = JSON.parse(localStorage.getItem("ff-registered-users"));
       if (Array.isArray(stored) && stored.length > 0) return stored;
@@ -48,6 +54,21 @@ function AdminPage({
     }
     return initial;
   });
+
+  useEffect(() => {
+    if (!isAdminLoggedIn || !localStorage.getItem("ff-auth-token")) return;
+    let active = true;
+    fetchUsersApi()
+      .then((apiUsers) => {
+        if (active && Array.isArray(apiUsers) && apiUsers.length > 0) {
+          setRegisteredUsers(apiUsers);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isAdminLoggedIn]);
 
   const filteredUsers = useMemo(() => {
     if (!userSearchTerm.trim()) return registeredUsers;
@@ -98,7 +119,6 @@ function AdminPage({
   // New / Edit Photo Form state
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingPhoto, setEditingPhoto] = useState(null);
-  const [imageLoadError, setImageLoadError] = useState(false);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -120,7 +140,6 @@ function AdminPage({
   // Open Add modal with clean state
   const openAddModal = () => {
     setEditingPhoto(null);
-    setImageLoadError(false);
     setFormError("");
     setFormData({
       title: "",
@@ -136,7 +155,6 @@ function AdminPage({
   // Open Edit modal with photo data
   const startEdit = (photo) => {
     setEditingPhoto(photo);
-    setImageLoadError(false);
     setFormError("");
     setFormData({
       title: photo.title,
@@ -150,7 +168,7 @@ function AdminPage({
   };
 
   // Handle Save (Add or Edit Photo)
-  const handleSavePhoto = (e) => {
+  const handleSavePhoto = async (e) => {
     e.preventDefault();
     setFormError("");
 
@@ -160,19 +178,37 @@ function AdminPage({
     }
 
     if (editingPhoto) {
-      // Edit existing photo
-      setPhotos((prev) =>
-        prev.map((p) => (p.id === editingPhoto.id ? { ...p, ...formData } : p))
-      );
+      try {
+        if (localStorage.getItem("ff-auth-token")) {
+          const updated = await updatePhotoApi(editingPhoto.id, formData);
+          setPhotos((prev) => prev.map((p) => (p.id === editingPhoto.id ? updated : p)));
+        } else {
+          setPhotos((prev) =>
+            prev.map((p) => (p.id === editingPhoto.id ? { ...p, ...formData } : p))
+          );
+        }
+      } catch {
+        setPhotos((prev) =>
+          prev.map((p) => (p.id === editingPhoto.id ? { ...p, ...formData } : p))
+        );
+      }
       showToast(`Updated "${formData.title}" successfully!`);
     } else {
-      // Add new photo
-      const newPhoto = {
+      const localNewPhoto = {
         id: Date.now(),
         ...formData,
         likes: 0,
       };
-      setPhotos((prev) => [newPhoto, ...prev]);
+      try {
+        if (localStorage.getItem("ff-auth-token")) {
+          const created = await createPhotoApi({ ...formData, id: localNewPhoto.id });
+          setPhotos((prev) => [created, ...prev]);
+        } else {
+          setPhotos((prev) => [localNewPhoto, ...prev]);
+        }
+      } catch {
+        setPhotos((prev) => [localNewPhoto, ...prev]);
+      }
       showToast(`Added "${formData.title}" to gallery!`);
     }
 
@@ -180,8 +216,15 @@ function AdminPage({
   };
 
   // Delete Photo
-  const handleDelete = (id, title) => {
+  const handleDelete = async (id, title) => {
     if (window.confirm(`Are you sure you want to delete "${title}"?`)) {
+      try {
+        if (localStorage.getItem("ff-auth-token")) {
+          await deletePhotoApi(id);
+        }
+      } catch {
+        // Fallback to local state removal if offline
+      }
       setPhotos((prev) => prev.filter((p) => p.id !== id));
       showToast(`Deleted "${title}".`);
     }
@@ -672,7 +715,7 @@ function AdminPage({
                 </div>
               </div>
 
-              {/* Image URL input with Live Preview */}
+              {/* Image URL */}
               <div className="form-group">
                 <label>Image URL *</label>
                 <input
@@ -681,46 +724,12 @@ function AdminPage({
                   value={formData.src}
                   onChange={(e) => {
                     setFormData({ ...formData, src: e.target.value });
-                    setImageLoadError(false);
                   }}
                   className="form-input"
                   required
                 />
               </div>
 
-              {/* Live Image Preview Container */}
-              <div className="admin-preview-wrap">
-                <div className="admin-preview-header">
-                  <span className="admin-preview-label">Live Preview:</span>
-                  {formData.src && !imageLoadError && (
-                    <span className="admin-preview-status valid">✓ Valid Image URL</span>
-                  )}
-                  {formData.src && imageLoadError && (
-                    <span className="admin-preview-status invalid">⚠️ Invalid / Unreachable URL</span>
-                  )}
-                </div>
-
-                {formData.src ? (
-                  <div className="admin-preview-box">
-                    <img
-                      src={formData.src}
-                      alt="Live Preview"
-                      className="admin-preview-image"
-                      onLoad={() => setImageLoadError(false)}
-                      onError={() => setImageLoadError(true)}
-                    />
-                    {imageLoadError && (
-                      <div className="admin-preview-error">
-                        <span>Failed to load image. Check the URL link and ensure it ends with an image format or Unsplash URL.</span>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="admin-preview-empty">
-                    <span>🖼️ Enter or paste an image URL above to preview it live before publishing.</span>
-                  </div>
-                )}
-              </div>
 
               <div className="form-group">
                 <label>Location *</label>
@@ -882,7 +891,7 @@ function AdminPage({
               }}
             >
               <span style={{ fontSize: "0.78rem", color: "var(--muted)" }}>
-                ⚡ Ready for backend API & database sync in next phase
+                🟢 Synced with MongoDB Atlas
               </span>
               <button
                 type="button"

@@ -1,8 +1,8 @@
 # Momento — Fine-Art Photography Exhibition & Curated Gallery Platform
 
-A state-of-the-art, responsive fine-art photography gallery and exhibition management system built with **React 19**, **React Router v6**, and modern **CSS3**. 
+A full-stack **MERN** (MongoDB Atlas, Express, React 19, Node.js) fine-art photography gallery and exhibition management system.
 
-Momento presents a curated collection of high-resolution masterworks in a dedicated **pure dark aesthetic**, featuring full-bleed exhibition plinths, multi-density layout modes, direct lossless 4K downloads, user collection curation, and a comprehensive **Administration Dashboard** with user and photographer tracking.
+Momento presents a curated collection of high-resolution masterworks in a **pure dark aesthetic**, featuring full-bleed exhibition plinths, multi-density layout modes, direct lossless downloads, user collection curation, JWT-authenticated roles, and an **Administration Dashboard** backed by MongoDB Atlas.
 
 ---
 
@@ -10,42 +10,33 @@ Momento presents a curated collection of high-resolution masterworks in a dedica
 
 ### 👤 Exhibition & Gallery Features
 - **🖼️ Curated Masterworks**: 24 fine-art photographs spanning 10 disciplines: *Nature*, *Architecture*, *Travel*, *Animals*, *People*, *Street*, *Ocean*, *Astrophotography*, *Minimalism*, and *Aerial*.
-- **💎 Full-Bleed Exhibition Plinths**: Edge-to-edge imagery with 24px curvature, subtle luminous hairline borders, and smooth cinematic hover zoom.
 - **🎛️ Multi-Density Exhibition Switcher**:
-  - **⊞ Editorial Mode**: Balanced 3-column museum showcase (`minmax(360px, 1fr)`).
-  - **⊟ Compact Mode**: Dense 4-column fine-art grid for rapid catalog browsing (`minmax(280px, 1fr)`).
-  - **▥ Panoramic Mode**: Wide 2-column landscape presentation with immersive wide crops (`minmax(520px, 1fr)`).
-- **🛸 Floating Glass Top Dock**: Minimalist frosted capsule displaying category classification with a pulsing status dot alongside a unified Download and Favourite action dock.
-- **🌌 Ambient Obsidian Bottom HUD**: Frosted glass information bar displaying archive accession numbers (`ARCHIVE № 01`), display typography title, photographer avatar badge, shot location, like pill counter (`👍 428`), and direct inspection links.
-- **🔍 Real-Time Live Filtering**: Instantaneous search across titles, artists, locations, and descriptions coupled with category pill selectors and result count indicators.
-- **⬇️ Direct 4K Export**: One-click high-resolution downloads with instant visual checkmark confirmation.
-- **❤️ Favourites & Collections (`/collection`)**: Interactive personal space allowing users to toggle and inspect their saved favourites and liked works.
-- **🌑 Pure Dark Aesthetic**: Engineered exclusively for dark mode with OLED obsidian surfaces, frosted glassmorphism, and warm coral/amber ambient accents.
-- **📄 Deep Photo Detail Inspection (`/photo/:id`)**: High-res view featuring comprehensive camera/shot metadata, artist details, location, like counters, and curated recommendations.
+  - **⊞ Editorial Mode**: Balanced 3-column museum showcase.
+  - **⊟ Compact Mode**: Dense 4-column fine-art grid for rapid catalog browsing.
+  - **▥ Panoramic Mode**: Wide 2-column landscape presentation.
+- **🔍 Real-Time Live Filtering**: Instant search across titles, photographers, locations, and descriptions coupled with category pill selectors.
+- **⬇️ Direct Export**: One-click high-resolution downloads with visual confirmation.
+- **❤️ Favourites & Collections (`/collection`)**: Personal space synced to the user's MongoDB profile (`favorites` & `likedPhotos`).
+- **📄 Photo Detail Inspection (`/photo/:id`)**: High-res view featuring metadata, artist details, location, like counters, and related works.
 
-### 🛡️ Administration Section (`/admin`)
-- **🔐 Unified Authentication Portal**: Seamless tabbed role switcher supporting credentialed Administrator access (`admin@bwu.edu` / `admin123`) and User access.
+### 🛡️ Administration Dashboard (`/admin`)
+- **🔐 Unified Authentication Portal**: Role-based login for **Users** and **Administrators** (`admin@bwu.edu` / `admin123`) backed by JWT and `bcryptjs`.
 - **📊 Real-Time Metric Cards**:
-  - **Total Gallery Photos**: Live counter tracking all catalog items.
-  - **👥 Our Users**: Interactive modal listing registered user accounts, active status badges, and login records.
-  - **📸 Photographers**: Interactive modal showcasing featured photographers, shot locations, total community likes, and horizontal photo strip previews.
-  - **👍 Total Likes**: Aggregate community engagement metrics across the catalog.
-- **🔎 Table Search, Filter & Multi-Sort**: Search photos by title, photographer, or location, filter by category, and sort by Newest, Oldest, Most Liked, or Title (A–Z / Z–A).
-- **🖼️ Live Image Preview in Add/Edit Modal**: Instant URL preview with real-time validation before publishing new exhibits.
-- **👁️ Quick "View in Gallery" Action**: Direct row links to inspect the live exhibit in the public exhibition view.
-- **📱 Responsive Mobile/Desktop UX**: Horizontal table view for desktop and tablet screens, adaptive card grid for mobile devices, and a manual `Auto | Table | Cards` view switcher.
+  - **Total Gallery Photos**: Live catalog count.
+  - **👥 Our Users**: Modal listing registered users, roles, and last login timestamps from MongoDB.
+  - **📸 Photographers**: Modal showcasing featured photographers, locations, total likes, and photo strips.
+  - **👍 Total Likes**: Aggregate likes across the catalog.
+- **🔎 Search, Filter & Multi-Sort**: Search by title, photographer, or location; filter by category; sort by newest, oldest, likes, or title.
+- **✏️ Full CRUD Management**: Add, edit, and delete gallery photos persisted in MongoDB Atlas.
+- **📱 Responsive View Switcher**: `Auto` (Table on desktop, Cards on mobile), `Table`, or `Cards`.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend Core**: [React 19](https://react.dev/)
-- **Client Routing**: [React Router v6](https://reactrouter.com/)
-- **Styling Architecture**: Pure CSS3 with CSS Custom Properties, CSS Grid, Flexbox, and Glassmorphism
-- **Typography**: Google Fonts (*Plus Jakarta Sans*, *Outfit*, *Space Grotesk*)
-- **Test Framework**: [Jest](https://jestjs.io/) & [React Testing Library](https://testing-library.com/)
-- **Persistence Layer**: Web Storage API (`localStorage`)
-- **Image Assets**: High-resolution curated CDN photography (Unsplash)
+- **Frontend (`client/`)**: React 19, React Router v6, Pure CSS3 (Custom Properties, Grid, Flexbox, Glassmorphism), Jest & React Testing Library
+- **Backend (`server/`)**: Node.js, Express 4, Mongoose, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, Helmet, CORS, Morgan, `dotenv`
+- **Database**: MongoDB Atlas (`momento` database)
 
 ---
 
@@ -53,101 +44,132 @@ Momento presents a curated collection of high-resolution masterworks in a dedica
 
 ```text
 gallery-system/
-├── public/
-│   ├── favicon.ico
-│   ├── index.html            # HTML5 entry with fonts & dark theme attribute
-│   ├── logo192.png
-│   ├── logo512.png
-│   ├── manifest.json
-│   └── robots.txt
-├── src/
-│   ├── components/
-│   │   ├── FilterBar.jsx     # Search input, category pills & favourite filters
-│   │   ├── Footer.jsx        # Footer with brand reload trigger & links
-│   │   ├── Header.jsx        # Floating island pill navbar & user menu
-│   │   ├── ImageCard.jsx     # Full-bleed exhibition card with floating HUD
-│   │   └── ScrollToTop.jsx   # Route transition scroll reset handler
-│   ├── data/
-│   │   └── galleryData.js    # Curated 24-piece masterwork catalog (10 categories)
-│   ├── pages/
-│   │   ├── AdminPage.jsx     # Admin dashboard, user/photographer modals & CRUD
-│   │   ├── DetailPage.jsx    # Photo exhibit view with metadata & related works
-│   │   ├── GalleryPage.jsx   # Exhibition showcase with view density switcher
-│   │   ├── LoginPage.jsx     # Unified user & administrator portal
-│   │   └── MyCollectionPage.jsx # Personal collection & saved favourites
-│   ├── utils/
-│   │   └── downloadHelper.js # Lossless image download utility
-│   ├── App.css               # Design system tokens, full-bleed card & layout styles
-│   ├── App.jsx               # Root router, global auth state & notification toast
-│   ├── App.test.js           # Comprehensive unit and integration test suite
-│   ├── index.css             # Base resets & pure dark theme variables
-│   ├── index.js              # React DOM render entry point
-│   ├── reportWebVitals.js
-│   └── setupTests.js         # Jest testing configuration
+├── client/                         # React frontend
+│   ├── public/
+│   │   ├── favicon.ico
+│   │   ├── index.html
+│   │   ├── logo192.png
+│   │   ├── logo512.png
+│   │   ├── manifest.json
+│   │   └── robots.txt
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── FilterBar.jsx       # Search, category pills & favourite filter
+│   │   │   ├── Footer.jsx          # Footer with brand reload trigger
+│   │   │   ├── Header.jsx          # Floating navbar & user menu
+│   │   │   ├── ImageCard.jsx       # Full-bleed card with HUD & actions
+│   │   │   └── ScrollToTop.jsx     # Route transition scroll reset
+│   │   ├── data/
+│   │   │   └── galleryData.js      # Offline/test fallback catalog (24 photos)
+│   │   ├── pages/
+│   │   │   ├── AdminPage.jsx       # Admin dashboard, modals & CRUD
+│   │   │   ├── DetailPage.jsx      # Single photo detail & related works
+│   │   │   ├── GalleryPage.jsx     # Main gallery & view density switcher
+│   │   │   ├── LoginPage.jsx       # Unified User & Admin login portal
+│   │   │   └── MyCollectionPage.jsx# Personal favourites & liked photos
+│   │   ├── utils/
+│   │   │   ├── api.js              # Fetch client for /api/* endpoints
+│   │   │   └── downloadHelper.js   # Image download utility
+│   │   ├── App.css                 # Theme tokens, layout & component styles
+│   │   ├── App.jsx                 # Root router, auth & photo state
+│   │   ├── App.test.js             # Jest & React Testing Library suite
+│   │   ├── index.css               # Base resets & dark theme variables
+│   │   ├── index.js                # React DOM entry point
+│   │   └── setupTests.js           # Jest setup
+│   └── package.json                # Client dependencies & proxy to :5000
+├── server/                         # Express + MongoDB Atlas API
+│   ├── src/
+│   │   ├── config/
+│   │   │   ├── db.js               # Mongoose connection to MongoDB Atlas
+│   │   │   └── seed.js             # Auto-seeds 24 photos & default admin
+│   │   ├── controllers/
+│   │   │   ├── authController.js   # Login, user list & preferences
+│   │   │   └── photoController.js  # Photo CRUD & like toggling
+│   │   ├── data/
+│   │   │   └── seedPhotos.js       # Initial 24-photo seed dataset
+│   │   ├── middleware/
+│   │   │   ├── authMiddleware.js   # JWT verification & admin guard
+│   │   │   └── errorHandler.js     # Centralized JSON error handler
+│   │   ├── models/
+│   │   │   ├── Photo.js            # Photo Mongoose schema
+│   │   │   └── User.js             # User Mongoose schema
+│   │   ├── routes/
+│   │   │   ├── auth.routes.js      # /api/auth routes
+│   │   │   ├── health.routes.js    # /api/health status & DB state
+│   │   │   └── photo.routes.js     # /api/photos routes
+│   │   ├── app.js                  # Express app, CORS & route mounting
+│   │   └── server.js               # DB connect, seed & HTTP server entry
+│   ├── .env.example                # Environment variable template
+│   └── package.json                # Server dependencies & scripts
 ├── .gitignore
-├── LICENSE                   # MIT License
-├── package.json              # Project dependencies & scripts
-├── package-lock.json
-└── README.md                 # Project documentation
+├── LICENSE                         # MIT License
+├── PROJECT_REPORT.md               # Code & architecture project report
+├── package.json                    # Root monorepo scripts
+└── README.md                       # Project documentation
 ```
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/health` | Public | API health & MongoDB connection state |
+| `GET` | `/api/photos` | Public | Fetch all gallery photos |
+| `GET` | `/api/photos/:id` | Public | Fetch a single photo by numeric ID |
+| `POST` | `/api/photos` | Admin | Create a new photo |
+| `PUT` | `/api/photos/:id` | Admin | Update photo details |
+| `DELETE` | `/api/photos/:id` | Admin | Delete a photo |
+| `PATCH` | `/api/photos/:id/like` | Public / User | Increment or decrement photo likes |
+| `POST` | `/api/auth/login` | Public | Authenticate User or Admin and return JWT |
+| `GET` | `/api/auth/users` | Admin | List registered users |
+| `PATCH` | `/api/auth/preferences` | User | Sync `favorites` and `likedPhotos` |
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+- A **MongoDB Atlas** cluster (or local MongoDB URI)
 
-- [Node.js](https://nodejs.org/) (version 18 or higher recommended)
-- [npm](https://www.npmjs.com/) (bundled with Node.js)
-
-### Installation
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/kaifzayndev/Momento.git
-   cd Momento
-   ```
-
-2. **Install project dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start local development server**:
-   ```bash
-   npm start
-   # or
-   npm run dev
-   ```
-
-4. **Access in browser**:
-   Open [http://localhost:3000](http://localhost:3000) in your web browser.
-
----
-
-## 🧪 Testing
-
-Run the full integration and unit test suite:
-
+### 1. Install Dependencies
 ```bash
-npm test -- --watchAll=false
+npm run install:all
 ```
 
-To run in CI mode:
+### 2. Configure Environment Variables
+Copy `server/.env.example` to `server/.env` and set your values:
+```env
+NODE_ENV=development
+PORT=5000
+CLIENT_URL=http://localhost:3001
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/momento?retryWrites=true&w=majority
+JWT_SECRET=your-strong-secret-key
+```
+
+### 3. Run Backend & Frontend
+Start the Express API (auto-seeds 24 photos + default admin on first run):
 ```bash
-CI=true npm test
+npm run server
+```
+In a separate terminal, start the React client:
+```bash
+npm run client
 ```
 
 ---
 
-## 📜 Available Scripts
+## 📜 Available Root Scripts
 
 | Command | Description |
 | :--- | :--- |
-| `npm start` / `npm run dev` | Launches development server at `http://localhost:3000` with hot reloading |
-| `npm run build` | Compiles an optimized, production-ready bundle into the `build/` directory |
-| `npm test` | Executes the Jest test runner with React Testing Library |
-| `npm run eject` | Ejects create-react-app configuration (irreversible) |
+| `npm run install:all` | Installs dependencies for both `client/` and `server/` |
+| `npm run server` | Starts the Express backend with `nodemon` (`http://localhost:5000`) |
+| `npm run server:start` | Starts the Express backend with `node` |
+| `npm run client` | Starts the React development server |
+| `npm run client:build` | Builds the production React bundle |
+| `npm run client:test` | Runs the client Jest + React Testing Library suite |
 
 ---
 
