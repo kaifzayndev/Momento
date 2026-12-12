@@ -122,7 +122,6 @@ gallery-system/
 ├── .gitignore
 ├── LICENSE
 ├── PROJECT_REPORT.md
-├── package.json
 └── README.md
 ```
 
@@ -143,7 +142,12 @@ JWT_SECRET=your_jwt_secret
 
 ### 2. Install Dependencies (Client & Server)
 ```bash
-npm run install:all
+cd server
+npm install
+
+cd ../client
+npm install
+cd ..
 ```
 
 ### 3. Run the Application
@@ -151,9 +155,11 @@ Run the backend and frontend in separate terminals:
 
 ```bash
 # Terminal 1 — Start Express + MongoDB Atlas server (http://localhost:5000)
+cd server
 npm run server
 
 # Terminal 2 — Start React client (http://localhost:3000)
+cd client
 npm run client
 ```
 
@@ -162,10 +168,11 @@ npm run client
 ### 4. Testing & Build
 ```bash
 # Run frontend Jest + React Testing Library suite
-npm run client:test
+cd client
+npm test -- --watchAll=false
 
 # Build production React bundle
-npm run client:build
+npm run build
 ```
 
 ### 5. Access URLs
