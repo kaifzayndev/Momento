@@ -34,6 +34,15 @@ Momento presents a curated collection of high-resolution masterworks in a **pure
 
 ## 🛠️ Tech Stack
 
+![MongoDB](https://img.shields.io/badge/MongoDB%20Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![React Router](https://img.shields.io/badge/React%20Router%20v6-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white)
+
 - **Frontend (`client/`)**: React 19, React Router v6, Pure CSS3 (Custom Properties, Grid, Flexbox, Glassmorphism), Jest & React Testing Library
 - **Backend (`server/`)**: Node.js, Express 4, Mongoose, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, Helmet, CORS, Morgan, `dotenv`
 - **Database**: MongoDB Atlas (`momento` database)
