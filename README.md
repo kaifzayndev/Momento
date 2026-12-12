@@ -1,59 +1,64 @@
 # Momento — Fine-Art Photography Exhibition & Curated Gallery Platform
 
-A full-stack **MERN** (MongoDB Atlas, Express, React 19, Node.js) fine-art photography gallery and exhibition management system.
-
-Momento presents a curated collection of high-resolution masterworks in a **pure dark aesthetic**, featuring full-bleed exhibition plinths, multi-density layout modes, direct lossless downloads, user collection curation, JWT-authenticated roles, and an **Administration Dashboard** backed by MongoDB Atlas.
+A modern, full-stack **fine-art photography gallery and exhibition management** web application built with **React 19**, **Express.js**, **Node.js**, and **MongoDB Atlas**.
 
 ---
 
-## ✨ Features
+## Student & Course Details
 
-### 👤 Exhibition & Gallery Features
-- **🖼️ Curated Masterworks**: 24 fine-art photographs spanning 10 disciplines: *Nature*, *Architecture*, *Travel*, *Animals*, *People*, *Street*, *Ocean*, *Astrophotography*, *Minimalism*, and *Aerial*.
-- **🎛️ Multi-Density Exhibition Switcher**:
-  - **⊞ Editorial Mode**: Balanced 3-column museum showcase.
-  - **⊟ Compact Mode**: Dense 4-column fine-art grid for rapid catalog browsing.
-  - **▥ Panoramic Mode**: Wide 2-column landscape presentation.
-- **🔍 Real-Time Live Filtering**: Instant search across titles, photographers, locations, and descriptions coupled with category pill selectors.
-- **⬇️ Direct Export**: One-click high-resolution downloads with visual confirmation.
-- **❤️ Favourites & Collections (`/collection`)**: Personal space synced to the user's MongoDB profile (`favorites` & `likedPhotos`).
-- **📄 Photo Detail Inspection (`/photo/:id`)**: High-res view featuring metadata, artist details, location, like counters, and related works.
-
-### 🛡️ Administration Dashboard (`/admin`)
-- **🔐 Unified Authentication Portal**: Role-based login for **Users** and **Administrators** (`admin@bwu.edu` / `admin123`) backed by JWT and `bcryptjs`.
-- **📊 Real-Time Metric Cards**:
-  - **Total Gallery Photos**: Live catalog count.
-  - **👥 Our Users**: Modal listing registered users, roles, and last login timestamps from MongoDB.
-  - **📸 Photographers**: Modal showcasing featured photographers, locations, total likes, and photo strips.
-  - **👍 Total Likes**: Aggregate likes across the catalog.
-- **🔎 Search, Filter & Multi-Sort**: Search by title, photographer, or location; filter by category; sort by newest, oldest, likes, or title.
-- **✏️ Full CRUD Management**: Add, edit, and delete gallery photos persisted in MongoDB Atlas.
-- **📱 Responsive View Switcher**: `Auto` (Table on desktop, Cards on mobile), `Table`, or `Cards`.
+| Field | Details |
+| :--- | :--- |
+| **Name** | KAIF RZA |
+| **Student Code** | BWU/BCA/24/416 |
+| **Roll No** | 24103460392 |
+| **Reg No** | 24103003177 of 2024-2025 |
+| **Course Name** | FULL STACK DEVELOPMENT-2 |
+| **Course Code** | BCA57115 (PRACTICAL) |
+| **Department** | BACHELOR OF COMPUTER APPLICATION (HONOURS) |
+| **Teacher Name** | MRS. RIYANKA & PRITHA |
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-![MongoDB](https://img.shields.io/badge/MongoDB%20Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![React](https://img.shields.io/badge/React%2019-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![React Router](https://img.shields.io/badge/React%20Router%20v6-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![React Router](https://img.shields.io/badge/React_Router-v6-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![Jest](https://img.shields.io/badge/Jest-C21325?style=for-the-badge&logo=jest&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest-Testing-C21325?style=for-the-badge&logo=jest&logoColor=white)
 
-- **Frontend (`client/`)**: React 19, React Router v6, Pure CSS3 (Custom Properties, Grid, Flexbox, Glassmorphism), Jest & React Testing Library
-- **Backend (`server/`)**: Node.js, Express 4, Mongoose, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, Helmet, CORS, Morgan, `dotenv`
-- **Database**: MongoDB Atlas (`momento` database)
+- **Frontend (`client/`):** React `19`, React Router `v6`, HTML5, Pure CSS3 (Custom Properties, Grid, Flexbox, Glassmorphism), Jest & React Testing Library
+- **Backend (`server/`):** Node.js, Express.js `4.x`, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, `helmet`, `cors`, `morgan`, `dotenv`
+- **Database:** MongoDB Atlas (Cloud) with Mongoose ODM `9.x`
 
 ---
 
-## 📁 Project Structure
+## Key Features
+
+- **Unified Role-Based Login Portal (`/`):**
+  - Interactive tabbed **User Login** and **Admin Login** (`admin@bwu.edu` / `admin123`) backed by JWT authentication and `bcryptjs`.
+- **User Exhibition & Gallery (`/gallery`, `/collection`, `/photo/:id`):**
+  - **Curated Masterworks:** 24 fine-art photographs across 10 categories (*Nature*, *Architecture*, *Travel*, *Animals*, *People*, *Street*, *Ocean*, *Astrophotography*, *Minimalism*, *Aerial*).
+  - **Multi-Density Layout Switcher:** Switch between **Editorial** (3-column), **Compact** (4-column), and **Panoramic** (2-column) views.
+  - **Live Search & Filtering:** Filter by category, search by title/photographer/location/description, and toggle **Favourites**.
+  - **Direct Download & My Collection:** One-click high-resolution image export and personal **My Collection** page synced with MongoDB Atlas (`favorites` & `likedPhotos`).
+  - **Photo Detail Page:** High-res exhibit view with metadata, like counter, and related works.
+- **Admin Dashboard (`/admin`):**
+  - **4 Real-Time Metric Cards:** *Total Gallery Photos*, *Our Users* (registered user list modal), *Photographers* (grouped photographer showcase modal), and *Total Likes*.
+  - **Full CRUD Management:** Add, Edit, and Delete gallery photos persisted in MongoDB Atlas.
+  - **Search, Filter, Sort & View Modes:** Real-time search, category filter, multi-column sorting, and `Auto | Table | Cards` responsive view switcher.
+
+---
+
+## Project Structure
 
 ```text
 gallery-system/
-├── client/                         # React frontend
+├── client/                         # React 19 Frontend
 │   ├── public/
 │   │   ├── favicon.ico
 │   │   ├── index.html
@@ -63,63 +68,112 @@ gallery-system/
 │   │   └── robots.txt
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── FilterBar.jsx       # Search, category pills & favourite filter
-│   │   │   ├── Footer.jsx          # Footer with brand reload trigger
-│   │   │   ├── Header.jsx          # Floating navbar & user menu
-│   │   │   ├── ImageCard.jsx       # Full-bleed card with HUD & actions
-│   │   │   └── ScrollToTop.jsx     # Route transition scroll reset
+│   │   │   ├── FilterBar.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── ImageCard.jsx
+│   │   │   └── ScrollToTop.jsx
 │   │   ├── data/
-│   │   │   └── galleryData.js      # Offline/test fallback catalog (24 photos)
+│   │   │   └── galleryData.js
 │   │   ├── pages/
-│   │   │   ├── AdminPage.jsx       # Admin dashboard, modals & CRUD
-│   │   │   ├── DetailPage.jsx      # Single photo detail & related works
-│   │   │   ├── GalleryPage.jsx     # Main gallery & view density switcher
-│   │   │   ├── LoginPage.jsx       # Unified User & Admin login portal
-│   │   │   └── MyCollectionPage.jsx# Personal favourites & liked photos
+│   │   │   ├── AdminPage.jsx
+│   │   │   ├── DetailPage.jsx
+│   │   │   ├── GalleryPage.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── MyCollectionPage.jsx
 │   │   ├── utils/
-│   │   │   ├── api.js              # Fetch client for /api/* endpoints
-│   │   │   └── downloadHelper.js   # Image download utility
-│   │   ├── App.css                 # Theme tokens, layout & component styles
-│   │   ├── App.jsx                 # Root router, auth & photo state
-│   │   ├── App.test.js             # Jest & React Testing Library suite
-│   │   ├── index.css               # Base resets & dark theme variables
-│   │   ├── index.js                # React DOM entry point
-│   │   └── setupTests.js           # Jest setup
-│   └── package.json                # Client dependencies & proxy to :5000
-├── server/                         # Express + MongoDB Atlas API
+│   │   │   ├── api.js
+│   │   │   └── downloadHelper.js
+│   │   ├── App.css
+│   │   ├── App.jsx
+│   │   ├── App.test.js
+│   │   ├── index.css
+│   │   ├── index.js
+│   │   ├── main.jsx
+│   │   └── setupTests.js
+│   ├── package.json
+│   └── package-lock.json
+├── server/                         # Express + Node.js + MongoDB Atlas Backend
 │   ├── src/
 │   │   ├── config/
-│   │   │   ├── db.js               # Mongoose connection to MongoDB Atlas
-│   │   │   └── seed.js             # Auto-seeds 24 photos & default admin
+│   │   │   ├── db.js
+│   │   │   └── seed.js
 │   │   ├── controllers/
-│   │   │   ├── authController.js   # Login, user list & preferences
-│   │   │   └── photoController.js  # Photo CRUD & like toggling
+│   │   │   ├── authController.js
+│   │   │   └── photoController.js
 │   │   ├── data/
-│   │   │   └── seedPhotos.js       # Initial 24-photo seed dataset
+│   │   │   └── seedPhotos.js
 │   │   ├── middleware/
-│   │   │   ├── authMiddleware.js   # JWT verification & admin guard
-│   │   │   └── errorHandler.js     # Centralized JSON error handler
+│   │   │   ├── authMiddleware.js
+│   │   │   └── errorHandler.js
 │   │   ├── models/
-│   │   │   ├── Photo.js            # Photo Mongoose schema
-│   │   │   └── User.js             # User Mongoose schema
+│   │   │   ├── Photo.js
+│   │   │   └── User.js
 │   │   ├── routes/
-│   │   │   ├── auth.routes.js      # /api/auth routes
-│   │   │   ├── health.routes.js    # /api/health status & DB state
-│   │   │   └── photo.routes.js     # /api/photos routes
-│   │   ├── app.js                  # Express app, CORS & route mounting
-│   │   └── server.js               # DB connect, seed & HTTP server entry
-│   ├── .env.example                # Environment variable template
-│   └── package.json                # Server dependencies & scripts
+│   │   │   ├── auth.routes.js
+│   │   │   ├── health.routes.js
+│   │   │   └── photo.routes.js
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env.example
+│   ├── package.json
+│   └── package-lock.json
 ├── .gitignore
-├── LICENSE                         # MIT License
-├── PROJECT_REPORT.md               # Code & architecture project report
-├── package.json                    # Root monorepo scripts
-└── README.md                       # Project documentation
+├── LICENSE
+├── PROJECT_REPORT.md
+├── package.json
+└── README.md
 ```
 
 ---
 
-## 🔌 API Endpoints
+## Setup & Run Commands
+
+### 1. Configure Environment Variables
+Create `server/.env` (see `server/.env.example`) and add your MongoDB Atlas connection string:
+
+```env
+NODE_ENV=development
+PORT=5000
+CLIENT_URL=http://localhost:3001
+MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/momento?retryWrites=true&w=majority
+JWT_SECRET=your_jwt_secret
+```
+
+### 2. Install Dependencies (Client & Server)
+```bash
+npm run install:all
+```
+
+### 3. Run the Application
+Run the backend and frontend in separate terminals:
+
+```bash
+# Terminal 1 — Start Express + MongoDB Atlas server (http://localhost:5000)
+npm run server
+
+# Terminal 2 — Start React client (http://localhost:3000)
+npm run client
+```
+
+*(On first startup, the backend automatically seeds 24 curated photos and the default admin account `admin@bwu.edu` / `admin123` if the database is empty.)*
+
+### 4. Testing & Build
+```bash
+# Run frontend Jest + React Testing Library suite
+npm run client:test
+
+# Build production React bundle
+npm run client:build
+```
+
+### 5. Access URLs
+- **Frontend (React):** `http://localhost:3000`
+- **Backend API & Health Check:** `http://localhost:5000/api/health`
+
+---
+
+## API Endpoints
 
 | Method | Endpoint | Access | Description |
 | :--- | :--- | :--- | :--- |
@@ -136,52 +190,6 @@ gallery-system/
 
 ---
 
-## 🚀 Getting Started
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18+ recommended)
-- A **MongoDB Atlas** cluster (or local MongoDB URI)
-
-### 1. Install Dependencies
-```bash
-npm run install:all
-```
-
-### 2. Configure Environment Variables
-Copy `server/.env.example` to `server/.env` and set your values:
-```env
-NODE_ENV=development
-PORT=5000
-CLIENT_URL=http://localhost:3001
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/momento?retryWrites=true&w=majority
-JWT_SECRET=your-strong-secret-key
-```
-
-### 3. Run Backend & Frontend
-Start the Express API (auto-seeds 24 photos + default admin on first run):
-```bash
-npm run server
-```
-In a separate terminal, start the React client:
-```bash
-npm run client
-```
-
----
-
-## 📜 Available Root Scripts
-
-| Command | Description |
-| :--- | :--- |
-| `npm run install:all` | Installs dependencies for both `client/` and `server/` |
-| `npm run server` | Starts the Express backend with `nodemon` (`http://localhost:5000`) |
-| `npm run server:start` | Starts the Express backend with `node` |
-| `npm run client` | Starts the React development server |
-| `npm run client:build` | Builds the production React bundle |
-| `npm run client:test` | Runs the client Jest + React Testing Library suite |
-
----
-
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
