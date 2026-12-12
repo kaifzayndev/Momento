@@ -93,6 +93,7 @@ gallery-system/
 │   │   └── setupTests.js
 │   ├── package.json
 │   └── package-lock.json
+├── screenshots/                    # Login, User & Admin UI screenshots
 ├── server/                         # Express + Node.js + MongoDB Atlas Backend
 │   ├── src/
 │   │   ├── config/
@@ -187,6 +188,33 @@ npm run client:build
 | `POST` | `/api/auth/login` | Public | Authenticate User or Admin and return JWT |
 | `GET` | `/api/auth/users` | Admin | List registered users |
 | `PATCH` | `/api/auth/preferences` | User | Sync `favorites` and `likedPhotos` |
+
+---
+
+## Screenshots
+
+### Starting Login & Role Portal
+![Login & Role Portal](screenshots/01-login-portal.png)
+
+---
+
+### User Section
+
+#### Exhibition Gallery
+![User Exhibition Gallery](screenshots/02-user-gallery.png)
+
+#### My Collection
+![User My Collection](screenshots/03-my-collection.png)
+
+#### Photo Detail View
+![Photo Detail View](screenshots/04-photo-detail.png)
+
+---
+
+### Admin Section
+
+#### Admin Dashboard
+![Admin Dashboard](screenshots/05-admin-dashboard.png)
 
 ---
 
