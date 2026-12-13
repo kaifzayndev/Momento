@@ -425,3 +425,22 @@ async function startServer() {
 
 startServer();
 ```
+
+---
+
+## **Screenshots**
+
+### **1. Starting Login & Role Portal**
+![Login & Role Portal](screenshots/01-login-portal.png)
+
+### **2. User Exhibition Gallery**
+![User Exhibition Gallery](screenshots/02-user-gallery.png)
+
+### **3. User My Collection**
+![User My Collection](screenshots/03-my-collection.png)
+
+### **4. Photo Detail View**
+![Photo Detail View](screenshots/04-photo-detail.png)
+
+### **5. Admin Dashboard**
+![Admin Dashboard](screenshots/05-admin-dashboard.png)
