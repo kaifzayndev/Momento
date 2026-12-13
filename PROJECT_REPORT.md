@@ -21,6 +21,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "client": "react-scripts start",
     "dev": "react-scripts start",
     "start": "react-scripts start",
     "build": "react-scripts build",
@@ -342,6 +343,25 @@ function App() {
 export default App;
 ```
 
+### **4. `client/src/main.jsx`**
+
+```jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+
+const rootElement = document.getElementById("root");
+if (rootElement) {
+  const root = ReactDOM.createRoot(rootElement);
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
+```
+
 ---
 
 ## **Backend (`server/`)**
@@ -355,6 +375,7 @@ export default App;
   "private": true,
   "main": "src/server.js",
   "scripts": {
+    "server": "nodemon src/server.js",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "node --test"
@@ -366,7 +387,7 @@ export default App;
     "express": "^4.21.2",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.0.2",
+    "mongoose": "^9.13.3",
     "morgan": "^1.10.0"
   },
   "devDependencies": {
